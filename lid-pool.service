@@ -1,0 +1,15 @@
+[Unit]
+Description=Hyprland lid state poller
+After=hyprland-session.target
+
+[Service]
+ExecStart=%h/.config/hypr/scripts/lid.sh
+Restart=always
+RestartSec=2
+Environment=HYPRLAND_INSTANCE_SIGNATURE=71a1216abcc7031776630a6d88f105605c4dc1c9_1760904241_741300207
+Environment=DISPLAY=:0  # Optional, set this to match your display if needed
+WorkingDirectory=%h/.config/hypr/scripts
+# Make sure the hyprland environment is set before the script starts
+
+[Install]
+WantedBy=default.target
